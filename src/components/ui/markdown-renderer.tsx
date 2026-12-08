@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
 import rehypeRaw from "rehype-raw";
@@ -45,12 +45,18 @@ function preserveEmptyLines(content: string): string {
     .join("");
 }
 
+// react-markdown blanks every link that isn't http(s), mailto, tel and the like. Chat links from
+// the Claude desktop app (claude://...) are let through too, so a task can link the chat it came from.
+const isAppLink = (url: unknown) => typeof url === "string" && /^claude:\/\//i.test(url);
+const urlTransform = (url: string) => (isAppLink(url) ? url : defaultUrlTransform(url));
+
 const markdownComponents = {
   a: ({ node, href, children, ...props }: any) => {
     return (
       <a
         href={href}
-        target="_blank"
+        // An app link opens the desktop app; a new tab would just stay blank.
+        target={isAppLink(href) ? undefined : "_blank"}
         rel="noopener noreferrer"
         className="text-primary font-medium underline underline-offset-4 decoration-primary/60 hover:text-sky-500 hover:decoration-sky-500 dark:hover:text-sky-400 dark:hover:decoration-sky-400 transition-colors inline-flex items-center gap-0.5 cursor-pointer"
         {...props}
@@ -148,6 +154,7 @@ export function MarkdownRenderer({
           remarkPlugins={[remarkGfm, remarkBreaks]}
           rehypePlugins={[rehypeRaw]}
           components={markdownComponents}
+          urlTransform={urlTransform}
         >
           {preserveEmptyLines(content)}
         </ReactMarkdown>
@@ -209,6 +216,7 @@ export function MarkdownRenderer({
             remarkPlugins={[remarkGfm, remarkBreaks]}
             rehypePlugins={[rehypeRaw]}
             components={markdownComponents}
+            urlTransform={urlTransform}
           >
             {preserveEmptyLines(chunk)}
           </ReactMarkdown>
