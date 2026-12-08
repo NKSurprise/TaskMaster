@@ -1197,61 +1197,22 @@ export async function fetchBoardData(): Promise<{
     const topLevelTasks = Array.from(enrichedTasksMap.values()).filter((t) => !t.Task_Parent_Id);
     const allTasksList = Array.from(enrichedTasksMap.values());
 
-    // Ensure the Showcase Test Project ("project-showcase") and its tasks/subtasks are always available
+    // Connected mode shows only what is in the database: the hardcoded showcase
+    // project is no longer merged in, so deleting tasks actually sticks.
     const demoData = getDemoBoardResponse();
-    const showcaseProject = demoData.projects.find((p) => p.id === "project-showcase");
     const finalProjects = [...(projects || [])];
-    if (showcaseProject && !finalProjects.some((p) => p.id === "project-showcase")) {
-      finalProjects.unshift(showcaseProject);
-    }
-
     const finalStatuses = statuses && statuses.length > 0 ? statuses : demoData.statuses;
-    const mapShowcaseStatusId = (demoStatusId: string | null): string | null => {
-      if (!demoStatusId) return finalStatuses[0]?.id || null;
-      const idxMap: Record<string, number> = {
-        "status-1": 0,
-        "status-2": 1,
-        "status-3": 2,
-        "status-4": 3,
-        "status-5": 4,
-      };
-      const idx = idxMap[demoStatusId] ?? 0;
-      return finalStatuses[idx]?.id || finalStatuses[0]?.id || demoStatusId;
-    };
-
-    const remapTaskStatuses = (t: TaskWithDetails): TaskWithDetails => {
-      const mappedStatusId = mapShowcaseStatusId(t.status_id);
-      const mappedStatusObj = finalStatuses.find((s) => s.id === mappedStatusId) || t.status || null;
-      return {
-        ...t,
-        status_id: mappedStatusId,
-        status: mappedStatusObj,
-        subtasks: t.subtasks ? t.subtasks.map(remapTaskStatuses) : [],
-      };
-    };
-
-    const showcaseRootTasks = demoData.tasks
-      .filter((t) => t.Project_id === "project-showcase")
-      .map(remapTaskStatuses);
-    const showcaseAllTasks = demoData.allTasks
-      .filter((t) => t.Project_id === "project-showcase")
-      .map(remapTaskStatuses);
-
-    const mergedTopTasks = [
-      ...showcaseRootTasks.filter((st) => !topLevelTasks.some((t) => t.id === st.id)),
-      ...topLevelTasks,
-    ];
-    const mergedAllTasks = [
-      ...showcaseAllTasks.filter((st) => !allTasksList.some((t) => t.id === st.id)),
-      ...allTasksList,
-    ];
+    const mergedTopTasks = topLevelTasks;
+    const mergedAllTasks = allTasksList;
 
     return {
       statuses: finalStatuses,
       projects: finalProjects,
       taskTypes: taskTypes && taskTypes.length > 0 ? taskTypes : demoData.taskTypes,
       softwares: softwares && softwares.length > 0 ? softwares : demoData.softwares,
-      users: users && users.length > 0 ? users : demoData.users,
+      // Only real people from the Users table: an empty table means nobody to assign,
+      // not the three demo employees (those exist for the offline in-memory mode only).
+      users,
       tasks: mergedTopTasks,
       allTasks: mergedAllTasks,
       isConfigured: true,
