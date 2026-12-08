@@ -951,7 +951,8 @@ export async function fetchBoardData(): Promise<{
       projects: finalProjects,
       taskTypes: taskTypes && taskTypes.length > 0 ? taskTypes : demoData.taskTypes,
       softwares: softwares && softwares.length > 0 ? softwares : demoData.softwares,
-      users: users && users.length > 0 ? users : demoData.users,
+      // Only real database users: never fall back to the demo people when connected.
+      users,
       tasks: topLevelTasks,
       allTasks: allTasksList,
       isConfigured: true,
