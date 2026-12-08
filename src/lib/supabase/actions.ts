@@ -72,13 +72,6 @@ let demoStatusesState: Status[] = [...INITIAL_DEMO_STATUSES];
 
 const INITIAL_DEMO_PROJECTS: Project[] = [
   {
-    id: "project-showcase",
-    name: "Nova Sparkling Drink — Brand Launch",
-    description: "3D Packaging, Can Designs, Brand Identity & Interactive Web Launch",
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
     id: "project-1",
     name: "TaskMaster Sprint 1",
     description: "Core Single Page Kanban Application",
@@ -153,22 +146,6 @@ export const INITIAL_DEMO_SOFTWARES: Software[] = [
 
 let demoSoftwaresState: Software[] = [...INITIAL_DEMO_SOFTWARES];
 let demoTasksSoftwaresState: { Task_Id: string; Software_Id: string }[] = [
-  { Task_Id: "task-nova-1", Software_Id: "soft-2" },
-  { Task_Id: "task-nova-1", Software_Id: "soft-3" },
-  { Task_Id: "task-nova-1", Software_Id: "soft-5" },
-  { Task_Id: "subtask-nova-1-1", Software_Id: "soft-2" },
-  { Task_Id: "subtask-nova-1-2", Software_Id: "soft-2" },
-  { Task_Id: "subtask-nova-1-2", Software_Id: "soft-3" },
-  { Task_Id: "task-nova-2", Software_Id: "soft-6" },
-  { Task_Id: "task-nova-2", Software_Id: "soft-1" },
-  { Task_Id: "task-nova-2", Software_Id: "soft-3" },
-  { Task_Id: "subtask-nova-2-1", Software_Id: "soft-6" },
-  { Task_Id: "task-nova-3", Software_Id: "soft-4" },
-  { Task_Id: "task-nova-3", Software_Id: "soft-1" },
-  { Task_Id: "task-nova-3", Software_Id: "soft-2" },
-  { Task_Id: "task-nova-4", Software_Id: "soft-1" },
-  { Task_Id: "task-nova-4", Software_Id: "soft-6" },
-  { Task_Id: "task-nova-5", Software_Id: "soft-1" },
   { Task_Id: "task-1", Software_Id: "soft-4" },
   { Task_Id: "task-1", Software_Id: "soft-1" },
   { Task_Id: "task-2", Software_Id: "soft-1" },
@@ -446,238 +423,6 @@ const INITIAL_DEMO_USERS: User[] = [
 ];
 
 let demoTasksState: TaskWithDetails[] = [
-  {
-    id: "task-nova-1",
-    name: "3D Aluminum Can Modeling & Condensation Shaders",
-    description:
-      "### 330ml Sleek Can Production Spec\nCreate photorealistic 330ml sleek can geometry in **Blender** with procedural condensation droplets and brushed aluminum shaders.\n\n- [x] Base mesh topology & pull-tab bevels\n- [x] Procedural water droplet Geometry Nodes\n- [ ] Bake 4K PBR metallic roughness & normal maps\n- [ ] Export GLTF 2.0 for interactive web configurator",
-    status_id: "status-3",
-    Task_Parent_Id: null,
-    Project_id: "project-showcase",
-    position: 0,
-    due_date: new Date(Date.now() + 86400000 * 3).toISOString(),
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-    task_types: [INITIAL_DEMO_TASKTYPES[3], INITIAL_DEMO_TASKTYPES[0]],
-    assignees: [INITIAL_DEMO_USERS[1], INITIAL_DEMO_USERS[0]],
-    breadcrumbs: [{ id: "task-nova-1", name: "3D Aluminum Can Modeling & Condensation Shaders" }],
-    subtasks: [
-      {
-        id: "subtask-nova-1-1",
-        name: "Sculpt water droplet procedural geometry nodes",
-        description: "Distribute micro and macro condensation droplets across aluminum surface with gravity trails.",
-        status_id: "status-5",
-        Task_Parent_Id: "task-nova-1",
-        Project_id: "project-showcase",
-        position: 0,
-        due_date: null,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-        task_types: [INITIAL_DEMO_TASKTYPES[3]],
-        assignees: [INITIAL_DEMO_USERS[1]],
-        subtasks: [],
-        resources: [],
-        breadcrumbs: [
-          { id: "task-nova-1", name: "3D Aluminum Can Modeling & Condensation Shaders" },
-          { id: "subtask-nova-1-1", name: "Sculpt water droplet procedural geometry nodes" },
-        ],
-      },
-      {
-        id: "subtask-nova-1-2",
-        name: "Bake metallic brushed aluminum roughness & normal maps",
-        description: "Anisotropic brushed metal shader with matte varnish label mask.",
-        status_id: "status-3",
-        Task_Parent_Id: "task-nova-1",
-        Project_id: "project-showcase",
-        position: 1,
-        due_date: new Date(Date.now() + 86400000 * 2).toISOString(),
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-        task_types: [INITIAL_DEMO_TASKTYPES[3], INITIAL_DEMO_TASKTYPES[2]],
-        assignees: [INITIAL_DEMO_USERS[0]],
-        subtasks: [
-          {
-            id: "subtask-nova-1-2-1",
-            name: "Export 4K PBR texture maps for WebGL viewer",
-            description: "Pack ORM (Occlusion, Roughness, Metallic) into single channel texture.",
-            status_id: "status-2",
-            Task_Parent_Id: "subtask-nova-1-2",
-            Project_id: "project-showcase",
-            position: 0,
-            due_date: null,
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
-            task_types: [INITIAL_DEMO_TASKTYPES[0]],
-            assignees: [INITIAL_DEMO_USERS[1]],
-            subtasks: [],
-            resources: [],
-            breadcrumbs: [
-              { id: "task-nova-1", name: "3D Aluminum Can Modeling & Condensation Shaders" },
-              { id: "subtask-nova-1-2", name: "Bake metallic brushed aluminum roughness & normal maps" },
-              { id: "subtask-nova-1-2-1", name: "Export 4K PBR texture maps for WebGL viewer" },
-            ],
-          },
-        ],
-        resources: [],
-        breadcrumbs: [
-          { id: "task-nova-1", name: "3D Aluminum Can Modeling & Condensation Shaders" },
-          { id: "subtask-nova-1-2", name: "Bake metallic brushed aluminum roughness & normal maps" },
-        ],
-      },
-      {
-        id: "subtask-nova-1-3",
-        name: "Render studio turntable lighting pass",
-        description: "3-point rim lighting setup with HDRI reflections for hero marketing shots.",
-        status_id: "status-2",
-        Task_Parent_Id: "task-nova-1",
-        Project_id: "project-showcase",
-        position: 2,
-        due_date: null,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-        task_types: [INITIAL_DEMO_TASKTYPES[3]],
-        assignees: [INITIAL_DEMO_USERS[2]],
-        subtasks: [],
-        resources: [],
-        breadcrumbs: [
-          { id: "task-nova-1", name: "3D Aluminum Can Modeling & Condensation Shaders" },
-          { id: "subtask-nova-1-3", name: "Render studio turntable lighting pass" },
-        ],
-      },
-    ],
-    resources: [],
-  },
-  {
-    id: "task-nova-2",
-    name: "Flavor Lineup Typography & Can Label Artwork",
-    description:
-      "Design wrap-around vector illustrations and custom typography for the 3 launch editions:\n1. **Tropical Citrus Sunrise**\n2. **Midnight Berry Zero**\n3. **Botanical Ginger Fizz**",
-    status_id: "status-2",
-    Task_Parent_Id: null,
-    Project_id: "project-showcase",
-    position: 0,
-    due_date: new Date(Date.now() + 86400000 * 5).toISOString(),
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-    task_types: [INITIAL_DEMO_TASKTYPES[3]],
-    assignees: [INITIAL_DEMO_USERS[2], INITIAL_DEMO_USERS[0]],
-    breadcrumbs: [{ id: "task-nova-2", name: "Flavor Lineup Typography & Can Label Artwork" }],
-    subtasks: [
-      {
-        id: "subtask-nova-2-1",
-        name: "Tropical Citrus Sunrise — Vector botanical illustrations",
-        description: "Yuzu, blood orange, and passionfruit geometric foliage patterns.",
-        status_id: "status-3",
-        Task_Parent_Id: "task-nova-2",
-        Project_id: "project-showcase",
-        position: 0,
-        due_date: null,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-        task_types: [INITIAL_DEMO_TASKTYPES[3]],
-        assignees: [INITIAL_DEMO_USERS[2]],
-        subtasks: [],
-        resources: [],
-        breadcrumbs: [
-          { id: "task-nova-2", name: "Flavor Lineup Typography & Can Label Artwork" },
-          { id: "subtask-nova-2-1", name: "Tropical Citrus Sunrise — Vector botanical illustrations" },
-        ],
-      },
-      {
-        id: "subtask-nova-2-2",
-        name: "Midnight Berry Zero — Holographic foil stamp layout",
-        description: "Deep indigo matte background with silver holographic starlight accents.",
-        status_id: "status-2",
-        Task_Parent_Id: "task-nova-2",
-        Project_id: "project-showcase",
-        position: 1,
-        due_date: null,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-        task_types: [INITIAL_DEMO_TASKTYPES[3]],
-        assignees: [INITIAL_DEMO_USERS[0]],
-        subtasks: [],
-        resources: [],
-        breadcrumbs: [
-          { id: "task-nova-2", name: "Flavor Lineup Typography & Can Label Artwork" },
-          { id: "subtask-nova-2-2", name: "Midnight Berry Zero — Holographic foil stamp layout" },
-        ],
-      },
-    ],
-    resources: [],
-  },
-  {
-    id: "task-nova-3",
-    name: "Interactive 3D Product Configurator Landing Page",
-    description: "WebGL landing page allowing visitors to spin each Nova can in 360° and inspect flavor notes.",
-    status_id: "status-4",
-    Task_Parent_Id: null,
-    Project_id: "project-showcase",
-    position: 0,
-    due_date: new Date(Date.now() + 86400000 * 1).toISOString(),
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-    task_types: [INITIAL_DEMO_TASKTYPES[0], INITIAL_DEMO_TASKTYPES[2]],
-    assignees: [INITIAL_DEMO_USERS[1]],
-    breadcrumbs: [{ id: "task-nova-3", name: "Interactive 3D Product Configurator Landing Page" }],
-    subtasks: [
-      {
-        id: "subtask-nova-3-1",
-        name: "Implement scroll-driven flavor transition animations",
-        description: "Smooth camera orbit and background color morphing on scroll.",
-        status_id: "status-5",
-        Task_Parent_Id: "task-nova-3",
-        Project_id: "project-showcase",
-        position: 0,
-        due_date: null,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-        task_types: [INITIAL_DEMO_TASKTYPES[0]],
-        assignees: [INITIAL_DEMO_USERS[1]],
-        subtasks: [],
-        resources: [],
-        breadcrumbs: [
-          { id: "task-nova-3", name: "Interactive 3D Product Configurator Landing Page" },
-          { id: "subtask-nova-3-1", name: "Implement scroll-driven flavor transition animations" },
-        ],
-      },
-    ],
-    resources: [],
-  },
-  {
-    id: "task-nova-4",
-    name: "Retail POS Display Stand & Launch Press Kit",
-    description: "Die-cut cardboard retail display specifications and influencer unboxing press kit.",
-    status_id: "status-1",
-    Task_Parent_Id: null,
-    Project_id: "project-showcase",
-    position: 0,
-    due_date: new Date(Date.now() + 86400000 * 7).toISOString(),
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-    task_types: [INITIAL_DEMO_TASKTYPES[4], INITIAL_DEMO_TASKTYPES[3]],
-    assignees: [INITIAL_DEMO_USERS[2]],
-    breadcrumbs: [{ id: "task-nova-4", name: "Retail POS Display Stand & Launch Press Kit" }],
-    subtasks: [],
-    resources: [],
-  },
-  {
-    id: "task-nova-5",
-    name: "Brand Strategy & Target Demographics Research",
-    description: "Complete market positioning study, flavor taste-test survey results, and brand guidelines.",
-    status_id: "status-5",
-    Task_Parent_Id: null,
-    Project_id: "project-showcase",
-    position: 0,
-    due_date: new Date(Date.now() - 86400000 * 2).toISOString(),
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-    task_types: [INITIAL_DEMO_TASKTYPES[4]],
-    assignees: [INITIAL_DEMO_USERS[0]],
-    breadcrumbs: [{ id: "task-nova-5", name: "Brand Strategy & Target Demographics Research" }],
-    subtasks: [],
-    resources: [],
-  },
   {
     id: "task-1",
     name: "Implement Supabase Auth and User session handling",
@@ -1197,54 +942,9 @@ export async function fetchBoardData(): Promise<{
     const topLevelTasks = Array.from(enrichedTasksMap.values()).filter((t) => !t.Task_Parent_Id);
     const allTasksList = Array.from(enrichedTasksMap.values());
 
-    // Ensure the Showcase Test Project ("project-showcase") and its tasks/subtasks are always available
     const demoData = getDemoBoardResponse();
-    const showcaseProject = demoData.projects.find((p) => p.id === "project-showcase");
-    const finalProjects = [...(projects || [])];
-    if (showcaseProject && !finalProjects.some((p) => p.id === "project-showcase")) {
-      finalProjects.unshift(showcaseProject);
-    }
-
+    const finalProjects = (projects || []).filter((p) => p.id !== "project-showcase");
     const finalStatuses = statuses && statuses.length > 0 ? statuses : demoData.statuses;
-    const mapShowcaseStatusId = (demoStatusId: string | null): string | null => {
-      if (!demoStatusId) return finalStatuses[0]?.id || null;
-      const idxMap: Record<string, number> = {
-        "status-1": 0,
-        "status-2": 1,
-        "status-3": 2,
-        "status-4": 3,
-        "status-5": 4,
-      };
-      const idx = idxMap[demoStatusId] ?? 0;
-      return finalStatuses[idx]?.id || finalStatuses[0]?.id || demoStatusId;
-    };
-
-    const remapTaskStatuses = (t: TaskWithDetails): TaskWithDetails => {
-      const mappedStatusId = mapShowcaseStatusId(t.status_id);
-      const mappedStatusObj = finalStatuses.find((s) => s.id === mappedStatusId) || t.status || null;
-      return {
-        ...t,
-        status_id: mappedStatusId,
-        status: mappedStatusObj,
-        subtasks: t.subtasks ? t.subtasks.map(remapTaskStatuses) : [],
-      };
-    };
-
-    const showcaseRootTasks = demoData.tasks
-      .filter((t) => t.Project_id === "project-showcase")
-      .map(remapTaskStatuses);
-    const showcaseAllTasks = demoData.allTasks
-      .filter((t) => t.Project_id === "project-showcase")
-      .map(remapTaskStatuses);
-
-    const mergedTopTasks = [
-      ...showcaseRootTasks.filter((st) => !topLevelTasks.some((t) => t.id === st.id)),
-      ...topLevelTasks,
-    ];
-    const mergedAllTasks = [
-      ...showcaseAllTasks.filter((st) => !allTasksList.some((t) => t.id === st.id)),
-      ...allTasksList,
-    ];
 
     return {
       statuses: finalStatuses,
@@ -1252,8 +952,8 @@ export async function fetchBoardData(): Promise<{
       taskTypes: taskTypes && taskTypes.length > 0 ? taskTypes : demoData.taskTypes,
       softwares: softwares && softwares.length > 0 ? softwares : demoData.softwares,
       users: users && users.length > 0 ? users : demoData.users,
-      tasks: mergedTopTasks,
-      allTasks: mergedAllTasks,
+      tasks: topLevelTasks,
+      allTasks: allTasksList,
       isConfigured: true,
     };
   } catch (error) {

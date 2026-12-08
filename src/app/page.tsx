@@ -257,8 +257,10 @@ export default function TaskMasterPage() {
       }
 
       const projParam = params.get("project");
-      if (projParam) {
+      if (projParam && projParam !== "project-showcase") {
         setSelectedProjectId(projParam);
+      } else if (projParam === "project-showcase") {
+        setSelectedProjectId("all");
       }
     };
 
