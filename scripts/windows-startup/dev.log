@@ -1,0 +1,15 @@
+=== 2026-12-09T14:54:51 starting TaskMaster on port 3001 ===
+
+> taskmaster@0.1.0 dev
+> next dev -p 3001
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3001
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 1466ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2.8s (1813 modules)
+ GET / 200 in 3112ms
+ ✓ Compiled in 309ms (896 modules)
