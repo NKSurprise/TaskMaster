@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar/Navbar";
 import { KanbanFilterBar } from "@/components/filters/KanbanFilterBar";
@@ -240,6 +241,95 @@ export default function TaskMasterPage() {
 
   useEffect(() => {
     loadData();
+  }, []);
+
+  // Background refresh: picks up tasks created or changed outside this tab
+  // (another tab, the Supabase dashboard, scripts) without reloading the page.
+  // Unlike loadData it leaves the selected project and loading spinner alone.
+  const isRefreshingRef = useRef(false);
+  const refreshBoardSilently = async () => {
+    if (isRefreshingRef.current) return;
+    isRefreshingRef.current = true;
+    try {
+      const [data, eduData] = await Promise.all([
+        fetchBoardData(),
+        fetchEducationalHubData(),
+      ]);
+      setStatuses(data.statuses);
+      setProjects(data.projects);
+      setTaskTypes(data.taskTypes);
+      setSoftwares(data.softwares);
+      setUsers(data.users);
+      setTasks(data.tasks);
+      setAllTasks(data.allTasks);
+      setIsConfigured(data.isConfigured);
+
+      setEducationalGroups(eduData.groups);
+      setFlatStudyGroups(eduData.flatGroups);
+      setEducationalMaterials(eduData.materials);
+      setEducationalConnections(eduData.connections);
+      setEducationalTags(eduData.allTags);
+    } catch (err) {
+      console.error("Background refresh failed:", err);
+    } finally {
+      isRefreshingRef.current = false;
+    }
+  };
+  const refreshRef = useRef(refreshBoardSilently);
+  refreshRef.current = refreshBoardSilently;
+
+  // 1. Refresh when you come back to the tab or window.
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let lastRefresh = 0;
+    const onReturn = () => {
+      if (document.visibilityState !== "visible") return;
+      const now = Date.now();
+      if (now - lastRefresh < 2000) return;
+      lastRefresh = now;
+      refreshRef.current();
+    };
+    document.addEventListener("visibilitychange", onReturn);
+    window.addEventListener("focus", onReturn);
+    return () => {
+      document.removeEventListener("visibilitychange", onReturn);
+      window.removeEventListener("focus", onReturn);
+    };
+  }, []);
+
+  // 2. Live updates while the tab is open (needs these tables in the
+  //    supabase_realtime publication; without it only step 1 applies).
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    const tables = [
+      "Tasks",
+      "TasksUsers",
+      "TaskTypes_Tasks",
+      "Tasks_Softwares",
+      "Resources",
+      "Files",
+      "Status",
+      "Projects",
+      "Users",
+    ];
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleRefresh = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => refreshRef.current(), 400);
+    };
+    let channel = supabase.channel("taskmaster-board-live");
+    tables.forEach((table) => {
+      channel = channel.on(
+        "postgres_changes",
+        { event: "*", schema: "public", table },
+        scheduleRefresh
+      );
+    });
+    channel.subscribe();
+    return () => {
+      if (timer) clearTimeout(timer);
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   // Restore view mode and project from direct URL link parameters (?view=ideas&project=...&board=...) and sync on browser Back/Forward
