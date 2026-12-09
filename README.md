@@ -50,6 +50,7 @@ Browse projects, root tasks, and deeply nested subtasks like a file-system direc
 - [Tech Stack](#-tech-stack)
 - [How to Run Locally](#-how-to-run-locally)
 - [How to Connect to Supabase (Database & Storage)](#-how-to-connect-to-supabase-database--storage)
+- [Start TaskMaster Automatically on Windows](#-start-taskmaster-automatically-on-windows)
 - [How to Host & Deploy on Vercel](#-how-to-host--deploy-on-vercel)
 - [Keyboard Shortcuts & Canvas Controls](#-keyboard-shortcuts--canvas-controls)
 - [Database Schema & Architecture](#-database-schema--architecture)
@@ -177,6 +178,23 @@ To persist all projects, tasks, subtasks, file attachments, and Idea Boards in t
    npm run dev
    ```
    The top navigation bar will switch from **Demo Mode** to **Connected** and sync your boards with Supabase!
+
+---
+
+## 🪟 Start TaskMaster Automatically on Windows
+
+To have the dev server start in the background every time you log in (no editor or terminal needed), run once from the repository folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\windows-startup\install.ps1
+```
+
+This adds a **TaskMaster** shortcut to your Startup folder, so it appears in **Task Manager → Startup apps**, where you can disable or re-enable it at any time. After the next login, open http://localhost:3000.
+
+- If something is already listening on port 3000 (for example a server you started yourself), the startup script does nothing.
+- The server runs whichever branch is checked out. Its output goes to `scripts/windows-startup/dev.log`.
+- To stop a running server, end **Node.js JavaScript Runtime** in Task Manager.
+- To remove the startup entry: `powershell -ExecutionPolicy Bypass -File .\scripts\windows-startup\uninstall.ps1`
 
 ---
 
